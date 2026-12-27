@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e20"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Löpkollen">
+<meta name="description" content="Din personliga träningskalender och tävlingssäsong.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=3"><title>Löpkollen</title>
+</head>
+<body>
+<header class="shell top">
+ <a class="brand" href="#" aria-label="Löpkollen"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Löp<span class="accent">kollen</span></span></a>
+ <button type="button" class="icon-btn settings" id="settingsBtn" aria-label="Inställningar" title="Inställningar">⚙</button>
+</header>
+<main class="shell">
+<section id="homeView" class="view">
+ <h1 class="home-heading">Nästa aktivitet</h1>
+ <div id="nextActivity"></div>
+ <div class="section-head upcoming-head"><h2>Kommande</h2><button class="icon-btn add-home" id="addHome" aria-label="Lägg till nytt pass" title="Nytt pass">＋</button></div>
+ <div id="upcomingList" class="agenda upcoming-list"></div>
+</section>
+<section id="calendarView" class="view" hidden>
+ <div class="section-head calendar-head">
+  <h1 id="monthTitle"></h1>
+  <div class="month-actions"><button class="icon-btn" id="prev" aria-label="Föregående månad">‹</button><button class="subtle today-btn" id="today">Idag</button><button class="icon-btn" id="next" aria-label="Nästa månad">›</button></div>
+ </div>
+ <div class="calendar">
+  <div class="weekdays"><span>Mån</span><span>Tis</span><span>Ons</span><span>Tor</span><span>Fre</span><span>Lör</span><span>Sön</span></div>
+  <div id="days" class="days"></div>
+  <div id="legend" class="legend"></div>
+ </div>
+ <div class="section-head list-head">
+  <div class="list-title"><h2 id="agendaTitle">Månadens pass</h2><span id="agendaSub" class="muted"></span></div>
+  <button class="primary" id="addBtn">＋ Nytt pass</button>
+ </div>
+ <button class="text-btn" id="clearDay" hidden>Visa hela månaden</button>
+ <div id="agenda" class="agenda"></div>
+</section>
+<section id="historyView" class="view" hidden>
+ <div class="section-head page-head"><h1>Historik</h1></div>
+ <div id="historyList" class="agenda"></div>
+</section>
+<section id="racesView" class="view" hidden>
+ <div class="section-head page-head"><h1>Mina lopp</h1><button class="primary" id="addRace">＋ Lopp</button></div>
+ <section class="next-race" id="nextRace" aria-label="Nästa lopp"></section>
+ <div id="raceList" class="race-grid"></div>
+</section>
+<section id="badgesView" class="view" hidden>
+ <div class="section-head page-head"><h1>Framsteg</h1></div>
+ <section class="hero" aria-label="Din nivå">
+  <div class="hero-main"><div class="eyebrow" id="levelLabel">Nivå 1</div><h2 id="rank">Startklar</h2>
+   <div class="xp-track" role="progressbar" aria-label="XP till nästa nivå" id="xpTrack"><div id="xpBar"></div></div>
+   <div class="xp-caption"><span id="xpText">0 XP</span><span id="nextLevel">100 XP till nästa nivå</span></div>
+  </div>
+  <div class="level-mark" id="levelNumber" aria-hidden="true">01</div>
+ </section>
+ <section class="stats" aria-label="Träningsöversikt"><div><strong id="doneCount">0</strong><span>Genomförda</span></div><div><strong id="remainingCount">0</strong><span>Pass kvar</span></div><div><strong id="raceCount">0/4</strong><span>Lopp</span></div></section>
+ <div class="season"><div class="season-track"><div id="seasonProgress"></div></div><span id="seasonText">0 % av nuvarande träningsplan</span></div>
+ <div class="section-head badge-head"><h2>Märken</h2><span id="badgeCount" class="muted"></span></div>
+ <div id="badgeList" class="badge-grid"></div>
+</section>
+</main>
+<nav class="tabs" aria-label="Vyer">
+ <div class="nav-inner">
+  <button data-tab="home" class="active"><span class="nav-icon home-icon" aria-hidden="true"></span><span>Start</span></button>
+  <button data-tab="calendar"><span class="nav-icon calendar-icon" aria-hidden="true"></span><span>Kalender</span></button>
+  <button data-tab="history"><span class="nav-icon history-icon" aria-hidden="true"></span><span>Historik</span></button>
+  <button data-tab="races"><span class="nav-icon flag-icon" aria-hidden="true"></span><span>Lopp</span></button>
+  <button data-tab="badges"><span class="nav-icon progress-icon" aria-hidden="true"></span><span>Framsteg</span></button>
+ </div>
+</nav>
+<dialog id="editor"><form id="editForm"><div class="dialog-head"><h2 id="editorTitle">Nytt pass</h2><button type="button" class="icon-btn" data-close="editor" aria-label="Stäng">×</button></div>
+<label>Typ<select id="type" required></select></label><label>Namn<input id="title" maxlength="100" required placeholder="T.ex. 4 × 3 min"></label>
+<div class="field-row"><label>Datum<input type="date" id="date" required></label><label>Tempo / mål<input id="pace" maxlength="100" placeholder="5:30–6:00/km"></label></div>
+<label>Beskrivning<textarea id="notes" rows="4" maxlength="2000" placeholder="Uppvärmning, vila, skor …"></textarea></label>
+<label class="check-label"><input type="checkbox" id="optional"> Frivilligt pass</label>
+<label id="resultField" hidden>Resultat (valfritt)<input id="result" maxlength="100" placeholder="T.ex. 21:58"></label>
+<div class="dialog-actions"><button type="button" class="danger" id="deleteBtn">Ta bort</button><button type="button" class="subtle" data-close="editor">Avbryt</button><button class="primary" type="submit">Spara</button></div>
+</form></dialog>
+<dialog id="settings"><div class="dialog-head"><h2>Inställningar</h2><button class="icon-btn" data-close="settings" aria-label="Stäng">×</button></div><p>Allt sparas lokalt i din webbläsare. Ingen inloggning behövs. Säkerhetskopiera gärna då och då, särskilt innan du byter telefon.</p><div class="settings-actions"><button class="primary" id="backup">Exportera säkerhetskopia</button><label class="file-label">Importera säkerhetskopia<input type="file" id="restore" accept="application/json,.json"></label><button class="danger" id="reset">Återställ originalkalender</button></div><label class="check-label"><input type="checkbox" id="animations"> Fira avklarade pass med animation</label><p class="muted">På iPhone: öppna appen i Safari, välj Dela och sedan Lägg till på hemskärmen.</p></dialog>
+<div id="toast" role="status" aria-live="polite"></div><div id="confetti" aria-hidden="true"></div>
+<script src="plan.js?v=3"></script><script src="app.js?v=3"></script>
+</body></html>
